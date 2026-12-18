@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#10152e" />
+    <meta name="description" content="فرفشة - تحديات جماعية ثلاثية الأبعاد في متصفحك" />
+    <title>فرفشة | لعبة جماعية</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas" aria-label="عالم لعبة فرفشة"></canvas>
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark">ف</span><div><strong>فرفشة</strong><small>اللعب أحلى مع الربع!</small></div></div>
+        <div class="connection"><span id="connection-dot"></span><span id="connection-text">غير متصل</span></div>
+      </div>
+
+      <main id="menu" class="panel menu-panel">
+        <div class="eyebrow">PARTY GAME · 3D</div>
+        <h1>يلا <span>فرفشة!</span></h1>
+        <p class="lead">اجمع أصحابك وتحدّوا بعض في ساحة المرح.</p>
+        <label for="player-name">اسم اللاعب</label>
+        <input id="player-name" maxlength="18" placeholder="اكتب اسمك" value="لاعب جديد" autocomplete="nickname" />
+        <button id="create-room" class="primary">＋ إنشاء غرفة خاصة</button>
+        <div class="join-row">
+          <input id="room-code" maxlength="20" placeholder="كود الغرفة" aria-label="كود الغرفة" />
+          <button id="join-room" class="secondary">انضمام</button>
+        </div>
+        <div id="menu-error" class="error" role="status"></div>
+        <div class="tip"><span>💡</span> أنشئ غرفة وشارك الكود مع أصدقائك.</div>
+      </main>
+
+      <section id="lobby" class="panel lobby-panel hidden">
+        <div class="lobby-heading"><div><div class="eyebrow">غرفة خاصة</div><h2>جاهزين للتحدي؟</h2></div><button id="leave-room" class="icon-button" aria-label="مغادرة الغرفة">✕</button></div>
+        <div class="code-card"><div><small>كود الدعوة</small><strong id="active-code">------</strong></div><button id="copy-code" class="secondary">نسخ الكود</button></div>
+        <div class="players-title"><strong>اللاعبون</strong><span id="player-count">0 / 8</span></div>
+        <div id="players-list" class="players-list"></div>
+        <button id="ready-button" class="secondary wide">أنا جاهز ✓</button>
+        <button id="start-game" class="primary wide">ابدأ الجولة 🚀</button>
+        <p id="lobby-message" class="muted">شارك الكود مع أصحابك وانتظر انضمامهم.</p>
+      </section>
+
+      <div id="game-hud" class="game-hud hidden">
+        <div class="hud-pill"><small>الغرفة</small><strong id="hud-code">------</strong></div>
+        <div class="hud-pill timer-pill"><small>الحالة</small><strong id="game-status">انتظار اللاعبين</strong></div>
+        <button id="hud-menu" class="hud-exit">القائمة</button>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div id="joystick" class="joystick" aria-label="عصا الحركة"><div id="joystick-knob"></div></div>
+        <button id="jump-button" class="jump-button">اقفز!</button>
+      </div>
+      <div id="desktop-hint" class="desktop-hint hidden">WASD / الأسهم للحركة · Space للقفز</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
