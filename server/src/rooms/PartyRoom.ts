@@ -1,5 +1,5 @@
 import { Room, Client } from 'colyseus';
-import { Schema, MapSchema, type, filter } from '@colyseus/schema';
+import { Schema, MapSchema, type, } from '@colyseus/schema';
 
 const COLORS = [0xffcc58,0xff719e,0x6d9bff,0x62e0b5,0xb78cff,0xff935b,0x66dce8,0xe5ecff];
 
